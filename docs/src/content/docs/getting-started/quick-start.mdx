@@ -35,6 +35,7 @@ dates of US Quicken exports, or to read every amount with the same separator, pa
 ```php
 use Silarhi\Qif\Enums\DateFormat;
 use Silarhi\Qif\Enums\DecimalSeparator;
+use Silarhi\Qif\Parser;
 
 $parser = Parser::parseFile('/path/to/export.qif', DateFormat::MonthFirst, DecimalSeparator::Point);
 ```
