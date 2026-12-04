@@ -126,7 +126,7 @@ class Parser
                 if (!str_starts_with($value, 'Option:') && !str_starts_with($value, 'Clear:')) {
                     // A record that misses its closing "^" ends with the list
                     if (null !== $transaction) {
-                        $this->addTransaction($transaction, (string) $transactionRaw, $split, $addressLines, $content);
+                        $this->addTransaction($transaction, $transactionRaw, $split, $addressLines, $content);
                     }
                     $transactionRaw = null;
                     $transaction = null;
@@ -213,7 +213,7 @@ class Parser
 
         // The last record can miss its closing "^"
         if (null !== $transaction) {
-            $this->addTransaction($transaction, (string) $transactionRaw, $split, $addressLines, $content);
+            $this->addTransaction($transaction, $transactionRaw, $split, $addressLines, $content);
         }
 
         return $this->getTransactions();
