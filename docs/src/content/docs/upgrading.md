@@ -140,6 +140,7 @@ Files from the US versions of Quicken need `DateFormat::MonthFirst`, and files w
 ```php
 use Silarhi\Qif\Enums\DateFormat;
 use Silarhi\Qif\Enums\DecimalSeparator;
+use Silarhi\Qif\Parser;
 
 $parser = Parser::parseFile('/path/to/export.qif', DateFormat::MonthFirst, DecimalSeparator::Point);
 ```

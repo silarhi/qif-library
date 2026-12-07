@@ -59,14 +59,16 @@ $transactions = $parser->getTransactions(); // every transaction before the erro
 
 The messages below are the reasons, without the `Line 2 (record index 0): ` prefix.
 
-| Message                                                                                           | Cause                                                                | Fix                                                                              |
-| ------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `"01/31/2026" is not a valid date with the day first…`                                            | Month-first dates (US versions of Quicken)                           | Pass `DateFormat::MonthFirst`: see [Dates](/guides/parsing/#dates)               |
-| `"31/02/2026" is not a valid date…`                                                               | A date that does not exist with either format                        | Fix the file                                                                     |
-| `"1,234" is ambiguous…`                                                                           | A single `,` between 1 to 3 digits and 3 digits: `1234` or `1.234`   | Pass the `DecimalSeparator` of the file: see [Amounts](/guides/parsing/#amounts) |
-| `"…" is not an amount with "." as decimal separator.`, `"…" does not group its thousands by ",".` | An amount in the other convention than the `DecimalSeparator` passed | Pass the other `DecimalSeparator`, or none to detect it                          |
-| `"12 EUR" is not an amount.`                                                                      | Not a number                                                         | Fix the file                                                                     |
-| `The split "Tax" has no amount ($ line).`                                                         | An `S` line without its `$` line, or with an empty one               | Fix the file                                                                     |
+| Message                                                                                           | Cause                                                                | Fix                                                                                            |
+| ------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `"01/31/2026" is not a valid date with the day first…`                                            | Month-first dates (US versions of Quicken)                           | Pass `DateFormat::MonthFirst`: see [Dates](/guides/parsing/#dates)                             |
+| `"31/02/2026" is not a valid date…`                                                               | A date that does not exist with either format                        | Fix the file                                                                                   |
+| `"1,234" is ambiguous…`                                                                           | A single `,` between 1 to 3 digits and 3 digits: `1234` or `1.234`   | Pass the `DecimalSeparator` of the file: see [Amounts](/guides/parsing/#amounts)               |
+| `"…" is not an amount with "." as decimal separator.`, `"…" does not group its thousands by ",".` | An amount in the other convention than the `DecimalSeparator` passed | Pass the other `DecimalSeparator`, or none to detect it                                        |
+| `"12 EUR" is not an amount.`                                                                      | Not a number                                                         | Fix the file                                                                                   |
+| `"…" is too large to be an amount.`                                                               | An amount too large for a float (hundreds of digits)                 | Fix the file                                                                                   |
+| `The split "Tax" has no amount ($ line).`                                                         | An `S` line without its `$` line, or with an empty one               | Fix the file                                                                                   |
+| `The {field} "…" contains a line break…`                                                          | A `\r` inside a line, with a line separator that does not contain it | Keep the default line separator, `"\r\n"`: see [From a string](/guides/parsing/#from-a-string) |
 
 ## What does not throw
 
