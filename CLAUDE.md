@@ -141,7 +141,7 @@ The project uses PHPUnit (`^11.5 || ^12.5 || ^13.4` in `composer.json`, dependin
 1. **`docs/`** — the documentation site (qif-library.silarhi.dev), built with Starlight: getting started, guides (parsing, writing, error handling), reference (classes, enums and QIF fields, exceptions), upgrading. Keep `README.md` short: update its features list or quick start only when they change.
 2. **Examples with real output** — `docs/examples/*.php` run with the library (from `docs/examples/`, Composer's autoloader prepended), and `php docs/scripts/render-examples.php` writes what they print to `docs/src/data/examples/*.txt`, which the pages show through `docs/src/components/Example.astro`. Re-run it after any change to an example or to the output of the library, and commit the result: the CI runs it with `--check`.
 3. **`CLAUDE.md`** — Architecture, Important Implementation Details.
-4. **`CHANGELOG.md`** — see below. A BC break also gets a section in `docs/src/content/docs/upgrading.md`.
+4. **`CHANGELOG.md`** — see below. A BC break, or a behavior change that needs an action, also gets a section in the page of its major in `docs/src/content/docs/upgrading/` (`4-x.md` for 4.x), and a new feature of a minor an `:::note[Added in X.Y]` aside or a `<Since version="X.Y" />` badge.
 
 ## Changelog & Releases
 

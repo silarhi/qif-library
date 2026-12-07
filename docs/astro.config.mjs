@@ -8,6 +8,8 @@ export default defineSilarhiDocs({
         { label: 'Getting started', items: [{ autogenerate: { directory: 'getting-started' } }] },
         { label: 'Guides', items: [{ autogenerate: { directory: 'guides' } }] },
         { label: 'Reference', items: [{ autogenerate: { directory: 'reference' } }] },
-        { slug: 'upgrading' },
+        { label: 'Upgrading', items: [{ autogenerate: { directory: 'upgrading' } }] },
     ],
+    // The upgrade notes were a single page before they got one page per major
+    astro: { redirects: { '/upgrading': '/upgrading/4-x/' } },
 })
