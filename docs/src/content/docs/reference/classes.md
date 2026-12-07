@@ -65,6 +65,10 @@ or an amount that is not finite: see [String amounts](/guides/writing/#string-am
 `setCategory()`, `setMemo()` and `addSplit()` throw an `InvalidArgumentException` on a value with a line break: only
 the address has several lines.
 
+:::note[Changed in 4.1]
+The line break check, and the rejection of exponents and non-finite amounts.
+:::
+
 `getSplits()` returns a `list<array{category: string, amount: float, memo: ?string}>`, in the order the splits were
 added or parsed. Several splits can share a category:
 

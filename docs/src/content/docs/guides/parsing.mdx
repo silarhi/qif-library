@@ -25,8 +25,12 @@ To parse content you already have in memory (an upload, an HTTP response…), us
 which returns the transactions:
 
 ```php
+// src/Import/StatementImporter.php
 use Silarhi\Qif\Parser;
 
+// ...
+
+// $content: the QIF content, from an upload or an HTTP response
 $transactions = (new Parser($content))->parse();
 ```
 
@@ -46,9 +50,12 @@ The whole content is held in memory, and so are the transactions.
 `parseFile()` and the constructor take the date format and the decimal separator of the file:
 
 ```php
+// src/Import/StatementImporter.php
 use Silarhi\Qif\Enums\DateFormat;
 use Silarhi\Qif\Enums\DecimalSeparator;
 use Silarhi\Qif\Parser;
+
+// ...
 
 $parser = Parser::parseFile('/path/to/export.qif', DateFormat::MonthFirst, DecimalSeparator::Point);
 
@@ -148,6 +155,11 @@ The messages show the amount as written in the file, spaces included:
 <Example name="amounts" />
 
 An empty `T` line leaves the amount `null`.
+
+:::note[Changed in 4.1]
+An amount with an exponent (`1e3`), or too large for a float, throws a `ParseException`. Before 4.1, `1e3` was read as
+`1000.0`, and `1e400` as `INF`.
+:::
 
 ## Raw record
 

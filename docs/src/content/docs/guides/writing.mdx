@@ -13,12 +13,16 @@ import Example from '../../../components/Example.astro'
 transaction, so they chain:
 
 ```php
+// src/Export/StatementExporter.php
+use DateTimeImmutable;
 use Silarhi\Qif\Enums\Types;
 use Silarhi\Qif\Transaction;
 
+// ...
+
 $transaction = (new Transaction(Types::Cash))
-    ->setDate(new DateTimeImmutable('2019-12-31'))
-    ->setDescription('INV666')
+    ->setDate(new DateTimeImmutable('2026-12-31'))
+    ->setDescription('Acme Corp')
     ->setAmount(18.99)
     ->setCategory('Sales')
     ->addSplit('Sales', 18)
@@ -47,6 +51,10 @@ The payee, category, memo and the split categories and memos are single lines: t
 `InvalidArgumentException` on a value with a line break (`"\n"` or `"\r"`), which would end the field and let the rest
 be read as other fields or records. Only the address has several lines.
 
+:::note[Added in 4.1]
+The line break check. Before 4.1, the value was written as is.
+:::
+
 ### String amounts
 
 `setAmount()` and `addSplit()` take a `float`, an `int` or a string. A string is read like the amounts of a QIF file,
@@ -54,6 +62,10 @@ its decimal separator detected: `'1,234.50'` and `'1.234,50'` are both `1234.5`,
 not an amount (`'12 EUR'`, `'1e3'`) or is ambiguous (`'1,234'`: `1234` or `1.234`) throws an
 `InvalidArgumentException`, and so does an amount that is not finite (`INF`, `NAN`). See
 [Amounts](/guides/parsing/#amounts).
+
+:::note[Changed in 4.1]
+An amount with an exponent (`'1e3'`), and the `INF` and `NAN` floats, throw. Before 4.1, they were stored.
+:::
 
 ## Write them
 
@@ -92,6 +104,11 @@ cleared status, payee, address and memo of each transaction, in this order, then
 - amounts have two decimals, more when they have them (`2400.00`, `-84.30`, `1.234`), up to 15 significant digits,
   without thousands separator or exponent;
 - lines end with `PHP_EOL`, and there is no line break after the last `^`.
+
+:::note[Changed in 4.1]
+Amounts are written with two decimals, without rounding or exponent. Before 4.1, they were written as PHP converts a
+float to a string: `T-84.3`, and `T1.2345678901235E+14` for `123456789012345.67`.
+:::
 
 Each transaction is a `Stringable` too: `(string) $transaction` returns its own record, dates day first, and
 `$transaction->toQif(DateFormat::MonthFirst)` returns it with the dates month first.

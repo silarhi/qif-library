@@ -30,4 +30,5 @@ The classes live in the `Silarhi\Qif` namespace, the enums in `Silarhi\Qif\Enums
 | `Silarhi\Qif\Enums\DecimalSeparator`   | Parser option: amounts with a decimal `Point` or `Comma`              |
 | `Silarhi\Qif\Exception\ParseException` | Thrown on a value the parser cannot read without guessing             |
 
-Coming from `mimographix/qif-library`, or from version 1, 2 or 3? See [Upgrading](/upgrading/).
+Coming from version 3? See [From 3.x to 4.x](/upgrading/4-x/). From `mimographix/qif-library`, start with
+[From mimographix/qif-library to 1.0](/upgrading/1-x/).
