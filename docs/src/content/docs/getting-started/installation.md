@@ -31,4 +31,4 @@ The classes live in the `Silarhi\Qif` namespace, the enums in `Silarhi\Qif\Enums
 | `Silarhi\Qif\Exception\ParseException` | Thrown on a value the parser cannot read without guessing             |
 
 Coming from version 3? See [From 3.x to 4.x](/upgrading/4-x/). From `mimographix/qif-library`, start with
-[From mimographix/qif-library to 1.0](/upgrading/1-0/).
+[From mimographix/qif-library to 1.0](/upgrading/1-x/).
