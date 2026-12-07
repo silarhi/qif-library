@@ -10,7 +10,10 @@ import Example from '../../../components/Example.astro'
 ## Parse a QIF file
 
 ```php
+// src/Import/StatementImporter.php
 use Silarhi\Qif\Parser;
+
+// ...
 
 $parser = Parser::parseFile('/path/to/export.qif');
 
@@ -26,6 +29,12 @@ foreach ($parser->getTransactions() as $transaction) {
 To parse content you already have in memory, use the constructor and call `parse()`, which returns the transactions:
 
 ```php
+// src/Import/StatementImporter.php
+use Silarhi\Qif\Parser;
+
+// ...
+
+// $content: the QIF content, from an upload or an HTTP response
 $transactions = (new Parser($content))->parse();
 ```
 
@@ -33,9 +42,12 @@ Dates are read day first (`25/12/2023`) and the decimal separator of each amount
 dates of US Quicken exports, or to read every amount with the same separator, pass the options:
 
 ```php
+// src/Import/StatementImporter.php
 use Silarhi\Qif\Enums\DateFormat;
 use Silarhi\Qif\Enums\DecimalSeparator;
 use Silarhi\Qif\Parser;
+
+// ...
 
 $parser = Parser::parseFile('/path/to/export.qif', DateFormat::MonthFirst, DecimalSeparator::Point);
 ```
